@@ -2,6 +2,7 @@
 - name: play-1
   hosts: local
   connection: local
+  #In an Ansible playbook, connection: tells Ansible how to reach the target host, and connection: local means “run tasks directly on the control machine instead of using SSH.”
   tasks: 
   - name:  play-1 and task-1
     ansible.builtin.debug:
