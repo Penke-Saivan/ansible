@@ -15,7 +15,7 @@ This is particularly useful in heterogeneous environments where different hosts 
       name: nginx
       state: started
       enabled: yes  
-
+#Ansible's service module is a powerful tool for managing services on remote systems. It provides a consistent and declarative way to start, stop, restart, and check the status of services across different operating systems.
 JSON conversion
 
 [
