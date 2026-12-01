@@ -72,6 +72,43 @@
 # Use set_fact to store the parsed data in a variable:
 # The ansible.builtin.set_fact module assigns the result of the lookup and parsing to a new variable.
 
+student.yaml (raw YAML text)
+   │
+   ▼  lookup('file') | from_yaml
+student_yaml (structured Python dict / list in memory)
+   │
+   ▼  | to_json
+JSON output (serialized JSON string)
+
+----------------------
+
+ers telling Ansible to evaluate the expression inside rather than treating it as a literal string.
+
+lookup('file', 'student.yaml')
+
+Reads the raw text content of student.yaml from the Ansible control node (the machine running the playbook, not the remote target server).
+
+| from_yaml
+
+A Jinja2 filter that converts the raw YAML string returned by lookup into a structured Python dictionary or list. Without this filter, student_yaml would just hold a plain block of text, making it impossible to access individual keys.
+
+Example Usage
+Suppose student.yaml contains:
+
+YAML
+name: Alex
+grade: 10
+subjects:
+  - Math
+  - Physics
+Because | from_yaml parses it into structured data, subsequent tasks can access specific fields directly:
+
+YAML
+- name: Print student name
+  ansible.builtin.debug:
+    msg: "Student {{ student_yaml.name }} is in grade {{ student_yaml.grade }}."
+----------------------
+
   - name: read yaml and take into a variable
     ansible.builtin.set_fact:
       student_yaml: "{{ lookup('file', 'student.yaml') | from_yaml }}"  
