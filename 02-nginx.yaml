@@ -7,7 +7,9 @@
     ansible.builtin.package:
       name: nginx
       state: present
+#The ansible.builtin.package module is a generic OS package manager interface that allows you to manage software packages without explicitly specifying the underlying package manager (like apt, dnf, yum, etc.). It automatically detects the correct package manager based on the target system facts gathered by ansible.builtin.setup.
 
+This is particularly useful in heterogeneous environments where different hosts use different package managers, avoiding the need for separate tasks per OS.
   - name: start nginx
     ansible.builtin.service:
       name: nginx
