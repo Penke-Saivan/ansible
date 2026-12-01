@@ -13,3 +13,31 @@
       name: nginx
       state: started
       enabled: yes  
+
+JSON conversion
+
+[
+  {
+    "name": "install and start nginx",
+    "hosts": "frontend",
+    "become": true,
+    "tasks": [
+      {
+        "name": "install nginx",
+        "ansible.builtin.package": {
+          "name": "nginx",
+          "state": "present"
+        }
+      },
+      {
+        "name": "start nginx",
+        "ansible.builtin.service": {
+          "name": "nginx",
+          "state": "started",
+          "enabled": true
+        }
+      }
+    ]
+  }
+]
+      
